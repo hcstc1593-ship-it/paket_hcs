@@ -5,6 +5,96 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hcs</title>
+
+<html>
+<head>
+<title>Blog Rudy Hartono</title>
+<!--
+HujanKarakter ver 0.1
+Rudy Hartono
+-->
+<style type="text/css">
+*{
+font-size:12px;
+font-family: Tahoma, Verdana, Arial;
+}
+
+body{
+background:#000;
+overflow:hidden;
+color:#0f4;
+padding:8px;
+}
+#area{
+border:0;
+padding:0;
+width:100%;
+height:100%;
+}
+.char{
+position:absolute;
+top:-50px;
+text-shadow:0 -100px 10px #0a0;
+opacity:.5;
+}
+</style>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+<script type="text/javascript">
+minCharCode = 33;
+maxCharCode = 126;
+minSpeed = 900;
+maxSpeed = 5000;
+counter = 0;
+maxChar = 400;
+
+$(document).ready(function(){
+for(i=0;i<99;i++){
+buatKarakter();
+}
+
+
+});
+
+function buatKarakter(){
+var charID = String.fromCharCode(rand(minCharCode, maxCharCode));
+var pos = rand(0,$(document).width());
+var newChar = '<div class="char char' + counter + '" style="left:'+ pos + 'px;">' + charID + '</div>';
+$('#area').append(newChar)
+animKarakter(counter);
+counter++;
+}
+
+function animKarakter(c){
+var transparent = rand(10,99);
+var fontsize = rand(9,12);
+var speed = rand(minSpeed, maxSpeed);
+var pos = rand(0,$(document).width());
+$('.char'+c).animate({
+top:$(document).height(),
+}, speed, function(){
+$('.char'+c).css('top', '-50px');
+$('.char'+c).css('left', pos+'px');
+$('.char'+c).css('opacity', '.'+transparent);
+$('.char'+c).css('fontSize', fontsize);
+animKarakter(c);
+});
+}
+
+function rand(from, to){
+return Math.floor(Math.random() * (to - from + 1) + from);
+}
+</script>
+</head>
+
+<body>
+<div id="area">
+
+</div>
+</body>
+</html>
+
+ <!--MP3 -->
+	
   <style>
     * {
       box-sizing: border-box;
@@ -613,15 +703,15 @@ this.inHTMLEntity) {
 <font color="#F00000"><font color="#FFF000">Layanan Paket_3</font> Instal</font><br> 
 <font color="#00FFFF"><font color="#FFF000">#<font color="#F00000"></font></font> Activasi All Windows </font><br> 
 <font color="#00FFFF"><font color="#FFF000">#<font color="#F00000"></font></font> Aktivasi All Office</font><br> 
-<font color="#00FFFF"><font color="#FFF000">#<font color="#F00000"></font></font> Catatan: Aktivasi Windows &  Office Melalui Koneksi Jarak jauh Pembayaran Via QRIS dll </font><br> 
+<font color="#00FFFF"><font color="#FFF000">#<font color="#FFF000"></font></font> Catatan: Aktivasi Windows &  Office Melalui Koneksi Jarak jauh Pembayaran Via QRIS dll </font><br> 
     <br>
 <font color="#F00000"><font color="#FFF000">Layanan Paket_4</font> Reparasi Hardware</font><br> 
-<font color="#FF00FF"><font color="#FFF000">#<font color="#F00000"></font></font> Pemasangan RAm + CMOS </font><br> 
-<font color="#FF00FF"><font color="#FFF000">#<font color="#F00000"></font></font> Pemasangan HDD + SDD +NVME </font><br>
-<font color="#FF00FF"><font color="#FFF000">#<font color="#F00000"></font></font> Pemasangan PASTA PROCESSOR </font><br> 
-<font color="#FF00FF"><font color="#FFF000">#<font color="#F00000"></font></font> Pemasangan HEADSINK + BLOWER </font><br>
-<font color="#FF00FF"><font color="#FFF000">#<font color="#F00000"></font></font> Flashing + Bios Notebook + Laptop </font><br> 
-<font color="#FF00FF"><font color="#FFF000">#<font color="#F00000"></font></font> Keyboard + LCD  Dll</font><br> 
+<font color="#00FFFF"><font color="#FFF000">#<font color="#F00000"></font></font> Pemasangan RAm + CMOS </font><br> 
+<font color="#00FFFF"><font color="#FFF000">#<font color="#F00000"></font></font> Pemasangan HDD + SDD +NVME </font><br>
+<font color="#00FFFF"><font color="#FFF000">#<font color="#F00000"></font></font> Pemasangan PASTA PROCESSOR </font><br> 
+<font color="#00FFFF"><font color="#FFF000">#<font color="#F00000"></font></font> Pemasangan HEADSINK + BLOWER </font><br>
+<font color="#00FFFF"><font color="#FFF000">#<font color="#F00000"></font></font> Flashing + Bios Notebook + Laptop </font><br> 
+<font color="#00FFFF"><font color="#FFF000">#<font color="#F00000"></font></font> Keyboard + LCD  Dll</font><br> 
     <br>
 <font color="#F00000"><font color="#FFF000">Layanan Paket_5</font> Reparasi  Maintenance Printer</font><br> 
 <font color="#00FFFF"><font color="#FFF000">#<font color="#F00000"></font></font> Epson L121 </font><br> 
@@ -635,7 +725,7 @@ this.inHTMLEntity) {
 <br> 
 <font color="Aqua">[+] Paket Instal-1-2-3 <br> 
 <font color="Aqua">[+] Paket Instal-4-5<br> 
-<font color="Aqua">[+] Catatan: Aktivasi Windows &  Office Melalui Koneksi Jarak jauh Pembayaran Via QRIS dll<br> 
+<font color="Red">[+] Catatan: Aktivasi Windows &  Office Melalui Koneksi Jarak jauh Pembayaran Via QRIS dll<br> 
 <br> 
 <br> 
 <font color="Yellow">  >> Terima kasih sudah mampir <<  </font><br>
