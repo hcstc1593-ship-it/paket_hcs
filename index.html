@@ -1,3 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hcs</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: #faf7f2;
+      color: #2f2a24;
+      min-height: 200vh;
+    }
+
+    /* Overlay Cover Pembuka Undangan */
+    #cover-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, #2b2620 0%, #4a3f33 100%);
+      color: #fffaf0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #cover-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    #cover-overlay h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    #open-invitation-btn {
+      margin-top: 20px;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-family: inherit;
+      background-color: #c8a252;
+      color: #1f1b16;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    #open-invitation-btn:hover {
+      background-color: #d9b66a;
+      transform: scale(1.03);
+    }
+
+    /* Konten Utama Undangan */
+    .main-content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 20px;
+      text-align: center;
+    }
+
+    /* Tombol Musik Melayang */
+    .music-toggle-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid #c8a252;
+      background-color: #2b2620;
+      color: #fffaf0;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .music-toggle-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .music-toggle-btn.playing {
+      background-color: #c8a252;
+      color: #1f1b16;
+      animation: spinSlow 6s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Layar Pembuka Undangan -->
+  <div id="cover-overlay">
+  SELAMAT DATANAG</p>
+    <h1>Human Computer Solution &amp; HCS</h1>
+    <p> Paket Layanan HCS</p>
+    <button id="open-invitation-btn" type="button">Klik Open</button>
+  </div>
+
+  <!-- Elemen Audio MP3 -->
+  <audio id="wedding-audio" loop preload="metadata">
+    <source src="Alan Walker.mp3" type="audio/mpeg" />
+    Browser Anda tidak mendukung pemutar audio.
+  </audio>
+
+  <!-- Tombol Kontrol Play / Pause -->
+  <button
+    id="music-toggle-btn"
+    class="music-toggle-btn"
+    type="button"
+    aria-label="Putar atau jeda musik"
+    title="Putar / Jeda Musik"
+  >
+    ♪
+  </button>
+
+  <!-- Konten Halaman Undangan -->
+  <main class="main-content">
+    <h2>Selamat Datang Layanan Informasi Admin Hcs</h2>
+    <p style="margin-top: 16px;">
+      Paket Layanan Tersedia
+    </p>
+  </main>
+
+  <script>
+    const audio = document.getElementById("wedding-audio");
+    const coverOverlay = document.getElementById("cover-overlay");
+    const openBtn = document.getElementById("open-invitation-btn");
+    const toggleBtn = document.getElementById("music-toggle-btn");
+
+    function updateButtonState(isPlaying) {
+      if (isPlaying) {
+        toggleBtn.classList.add("playing");
+        toggleBtn.textContent = "❚❚";
+      } else {
+        toggleBtn.classList.remove("playing");
+        toggleBtn.textContent = "♪";
+      }
+    }
+
+    async function playMusic() {
+      try {
+        audio.volume = 0.7;
+        await audio.play();
+        updateButtonState(true);
+      } catch (err) {
+        updateButtonState(false);
+        console.warn("Pemutaran audio diblokir browser:", err);
+      }
+    }
+
+    function pauseMusic() {
+      audio.pause();
+      updateButtonState(false);
+    }
+
+    // Putar lagu otomatis saat tamu mengklik "Buka Undangan"
+    openBtn.addEventListener("click", async () => {
+      coverOverlay.classList.add("hidden");
+      await playMusic();
+    });
+
+    // Toggle play/pause dari tombol melayang
+    toggleBtn.addEventListener("click", async () => {
+      if (audio.paused) {
+        await playMusic();
+      } else {
+        pauseMusic();
+      }
+    });
+
+    // Sinkronisasi status jika audio dijeda atau berakhir oleh sistem
+    audio.addEventListener("pause", () => updateButtonState(false));
+    audio.addEventListener("play", () => updateButtonState(true));
+  </script>
+</body>
+</html>
+
+
+<!-- Paket / Layanan hcs -->
+
+
+
 <center>
 <span
 
