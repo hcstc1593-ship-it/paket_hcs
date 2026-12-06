@@ -5,7 +5,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hcs</title>
+	
+<!-- pesan awal klik kanan -->
+<script language="Javascript">
+var msg="Learn Something .. Dont Copy";
+function rtclickcheck(keyp){
+if(navigator.appName == "Netscape" && keyp.which == 3){
+alert(msg);
+return false;
+}
+if (navigator.appVersion.indexOf("MSIE") != -1 && event.button == 2) {
+alert(msg);
+return false;
+}
+}
+document.onmousedown=rtclickcheck
+</script>
 
+
+	
 <html>
 <head>
 <title>Blog Rudy Hartono</title>
